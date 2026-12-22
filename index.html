@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.V. F&amp;F — Luxury River Launch | made by Farshid,F&amp;F</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg-deep: #03121c;
+      --bg-river: #072336;
+      --card: rgba(8, 34, 52, 0.9);
+      --border: rgba(56, 189, 248, 0.28);
+      --cyan: #38bdf8;
+      --teal: #14b8a6;
+      --gold: #facc15;
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(3, 18, 28, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 900;
+      font-size: 1.12rem;
+      letter-spacing: 0.05em;
+    }
+    .pill-gold {
+      background: linear-gradient(90deg, var(--amber), var(--gold));
+      color: #1c1917;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.1rem;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .hero {
+      position: relative;
+      padding: 3.25rem 1.25rem 4.25rem;
+      background:
+        radial-gradient(circle at 80% 18%, rgba(20, 184, 166, 0.3), transparent 46%),
+        radial-gradient(circle at 18% 25%, rgba(250, 204, 21, 0.16), transparent 42%),
+        linear-gradient(165deg, #03121c 0%, #082b42 65%, #041826 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .water-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, transparent, var(--teal), var(--gold), var(--cyan), transparent);
+      opacity: 0.8;
+    }
+    .ship-cruise {
+      position: absolute;
+      bottom: 12px;
+      font-size: 1.5rem;
+      opacity: 0.35;
+      pointer-events: none;
+      animation: sailAcross 18s linear infinite;
+    }
+    @keyframes sailAcross {
+      from { transform: translateX(-10vw); }
+      to { transform: translateX(110vw); }
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+    .credit-badge {
+      display: inline-block;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .clock-badge {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.38);
+      color: #99f6e4;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0 0 0.55rem;
+      font-size: clamp(2.2rem, 5.8vw, 3.8rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      background: linear-gradient(90deg, #ffffff 0%, #99f6e4 50%, #facc15 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      margin: 0 0 1.85rem;
+      max-width: 650px;
+      color: #cbd5e1;
+      font-size: 1.03rem;
+    }
+    .search-panel {
+      background: rgba(4, 22, 34, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 1.35rem;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      display: grid;
+      gap: 0.9rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
+    label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #5eead4;
+      margin-bottom: 0.32rem;
+    }
+    select, input {
+      width: 100%;
+      padding: 0.74rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: #0a2d44;
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 0.82rem 1.25rem;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-gold {
+      background: linear-gradient(90deg, var(--amber), var(--gold));
+      color: #1c1917;
+    }
+    .btn-teal {
+      background: var(--teal);
+      color: #042f2e;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+    }
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 3.5rem;
+      display: grid;
+      gap: 2.25rem;
+    }
+    section.panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.65rem 1.4rem;
+      backdrop-filter: blur(10px);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.42rem;
+      color: #ffffff;
+    }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .voyage-card {
+      background: rgba(3, 18, 28, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 16px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+    .voyage-card.featured {
+      border: 2px solid var(--gold);
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.14), rgba(3, 18, 28, 0.94));
+    }
+    .voyage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #5eead4;
+    }
+    .route-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 0.45rem 0;
+    }
+    .terminal-name {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .river-line {
+      flex: 1;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.4);
+      padding-bottom: 0.25rem;
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      padding-top: 0.8rem;
+    }
+    .fare {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    /* Cabin Picker Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 10, 16, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box {
+      width: 100%;
+      max-width: 450px;
+      background: #072336;
+      border: 1px solid var(--teal);
+      border-radius: 20px;
+      padding: 1.4rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .cabin-legend {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin: 0.6rem 0 0.9rem;
+    }
+    .cabin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+      background: #03121c;
+      padding: 0.9rem;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      margin-bottom: 1rem;
+    }
+    .cabin-btn {
+      padding: 0.65rem 0.4rem;
+      border-radius: 9px;
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      background: rgba(20, 184, 166, 0.14);
+      color: #ccfbf1;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .cabin-btn.taken {
+      background: rgba(148, 163, 184, 0.12);
+      border-color: rgba(148, 163, 184, 0.2);
+      color: #475569;
+      cursor: not-allowed;
+    }
+    .cabin-btn.selected {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #1c1917;
+    }
+    /* Boarding Pass */
+    .pass-card {
+      background: linear-gradient(135deg, #082b42 0%, #03121c 100%);
+      border: 2px dashed rgba(250, 204, 21, 0.75);
+      border-radius: 18px;
+      padding: 1.4rem;
+      display: none;
+    }
+    .pass-card.show { display: block; }
+    .bp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    .bp-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+    }
+    .bp-lbl {
+      font-size: 0.68rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .bp-val {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #fef08a;
+      margin-top: 0.15rem;
+    }
+    .barcode {
+      height: 36px;
+      border-radius: 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        #f8fafc 0 3px,
+        transparent 3px 6px,
+        #f8fafc 6px 8px,
+        transparent 8px 13px,
+        #f8fafc 13px 17px,
+        transparent 17px 21px
+      );
+      opacity: 0.85;
+    }
+    .board-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .board-table th, .board-table td {
+      text-align: left;
+      padding: 0.72rem 0.65rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .board-table th {
+      color: #5eead4;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .st-boarding { background: rgba(250, 204, 21, 0.2); color: var(--gold); }
+    .st-ontime { background: rgba(20, 184, 166, 0.22); color: #5eead4; }
+    .decks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .saved-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+    .saved-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: rgba(3, 18, 28, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      font-size: 0.88rem;
+    }
+    footer {
+      text-align: center;
+      padding: 0 1.25rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    @media print {
+      nav, .hero, #voyages, #status-board, #decks, #saved-trips, footer, .no-print { display: none !important; }
+      body { background: #ffffff; color: #000000; }
+      .pass-card { display: block !important; border: 2px solid #000000; background: #ffffff; color: #000000; }
+      .bp-val { color: #000000; }
+    }
+    @media (max-width: 860px) {
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .results-grid, .decks-grid { grid-template-columns: 1fr; }
+      .bp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="brand">
+      <span>&#9875; M.V. F&amp;F</span>
+      <span class="pill-gold">Luxury River Launch</span>
+    </div>
+    <div class="nav-links">
+      <a href="#voyages">Sailings</a>
+      <a href="#status-board">Pontoon Board</a>
+      <a href="#decks">Decks &amp; Cabins</a>
+      <a href="#saved-trips">My Tickets</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="ship-cruise" aria-hidden="true">&#128674;</div>
+    <div class="water-line" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="top-meta">
+        <span class="credit-badge">made by Farshid,F&amp;F</span>
+        <span id="dhaka-clock" class="clock-badge">Dhaka (UTC+6): --:--</span>
+      </div>
+
+      <h1>Sail the Meghna aboard M.V. F&amp;F</h1>
+      <p class="hero-sub">
+        4-Deck luxury express river launch serving Sadarghat (Dhaka), Chandpur, Barishal, Bhola, and Kuakata. Pick your cabin or deck seat and print your sample boarding ticket.
+      </p>
+
+      <form id="search-form" class="search-panel">
+        <div class="form-grid">
+          <div>
+            <label for="from">From Ghat</label>
+            <select id="from">
+              <option value="Sadarghat (Dhaka)">Sadarghat (Dhaka)</option>
+              <option value="Chandpur">Chandpur</option>
+              <option value="Barishal">Barishal</option>
+              <option value="Bhola">Bhola</option>
+            </select>
+          </div>
+          <div>
+            <label for="to">To Ghat</label>
+            <select id="to">
+              <option value="Barishal">Barishal</option>
+              <option value="Bhola">Bhola</option>
+              <option value="Chandpur">Chandpur</option>
+              <option value="Kuakata">Kuakata</option>
+              <option value="Sadarghat (Dhaka)">Sadarghat (Dhaka)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cabin">Cabin / Class</label>
+            <select id="cabin">
+              <option value="Deck Chair">Deck Chair (&#2547; 450)</option>
+              <option value="First Class Sofa">First Class Sofa (&#2547; 950)</option>
+              <option value="VIP AC Cabin">VIP AC Cabin (&#2547; 2,400)</option>
+              <option value="Royal Master Suite">Royal Master Suite (&#2547; 4,800)</option>
+            </select>
+          </div>
+          <div>
+            <label for="pax-count">Passengers</label>
+            <select id="pax-count">
+              <option value="1">1 Passenger</option>
+              <option value="2">2 Passengers</option>
+              <option value="3">3 Passengers</option>
+              <option value="4">4 Passengers</option>
+            </select>
+          </div>
+          <div>
+            <label for="pax-name">Lead Passenger</label>
+            <input id="pax-name" type="text" value="Captain Farshid" required />
+          </div>
+          <div>
+            <label for="date">Sailing Date</label>
+            <input id="date" type="date" value="2026-12-23" required />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button class="btn btn-gold" type="submit">Find Sailings &rarr;</button>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <!-- Boarding Pass -->
+    <section id="boarding-pass" class="pass-card" aria-live="polite">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;">
+        <div>
+          <strong style="font-size:1.15rem;letter-spacing:0.06em;">M.V. F&amp;F &bull; RIVER LAUNCH BOARDING TICKET</strong>
+          <div style="font-size:0.78rem;color:#94a3b8;">made by Farshid,F&amp;F &bull; Fictional Demo Ticket</div>
+        </div>
+        <div class="no-print" style="display:flex;gap:0.5rem;">
+          <button id="print-btn" class="btn btn-teal" style="padding:0.5rem 0.9rem;font-size:0.82rem;" type="button">Print / Save PDF</button>
+          <span class="pill-gold" style="align-self:center;">Sample Ticket</span>
+        </div>
+      </div>
+
+      <div class="bp-grid">
+        <div class="bp-item"><div class="bp-lbl">Passenger</div><div id="bp-pax" class="bp-val">—</div></div>
+        <div class="bp-item"><div class="bp-lbl">Vessel &amp; Trip</div><div id="bp-trip" class="bp-val">—</div></div>
+        <div class="bp-item"><div class="bp-lbl">Route</div><div id="bp-route" class="bp-val">—</div></div>
+        <div class="bp-item"><div class="bp-lbl">Class &amp; Pax</div><div id="bp-cabin" class="bp-val">—</div></div>
+        <div class="bp-item"><div class="bp-lbl">Terminal</div><div id="bp-terminal" class="bp-val">—</div></div>
+        <div class="bp-item"><div class="bp-lbl">Pontoon</div><div id="bp-pontoon" class="bp-val">—</div></div>
+        <div class="bp-item"><div class="bp-lbl">Cabin / Seat</div><div id="bp-seat" class="bp-val">—</div></div>
+        <div class="bp-item"><div class="bp-lbl">Sailing Time</div><div id="bp-time" class="bp-val">—</div></div>
+      </div>
+      <div class="barcode" aria-hidden="true"></div>
+    </section>
+
+    <!-- Sailing Results -->
+    <section id="voyages" class="panel">
+      <div class="sec-head">
+        <h2>Available M.V. F&amp;F Sailings</h2>
+        <span style="font-size:0.84rem;color:#94a3b8;">Pick a sailing to choose your cabin or seat</span>
+      </div>
+      <div id="results" class="results-grid"></div>
+    </section>
+
+    <!-- Pontoon Departure Board -->
+    <section id="status-board" class="panel">
+      <div class="sec-head">
+        <h2>Sadarghat Terminal Departure Board</h2>
+        <span class="pill-gold">Daily Schedule</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="board-table">
+          <thead>
+            <tr>
+              <th>Trip</th>
+              <th>Destination</th>
+              <th>Departure</th>
+              <th>Pontoon</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>MV-FF 830</strong></td>
+              <td>Barishal &bull; Night Express</td>
+              <td>08:30 PM</td>
+              <td>Pontoon 4 (VIP Gate)</td>
+              <td><span class="status-pill st-boarding">Featured Night</span></td>
+            </tr>
+            <tr>
+              <td><strong>MV-FF 102</strong></td>
+              <td>Chandpur &bull; Day Express</td>
+              <td>09:15 AM</td>
+              <td>Pontoon 2</td>
+              <td><span class="status-pill st-ontime">On Time</span></td>
+            </tr>
+            <tr>
+              <td><strong>MV-FF 410</strong></td>
+              <td>Bhola (Ilisha Ghat)</td>
+              <td>04:00 PM</td>
+              <td>Pontoon 5</td>
+              <td><span class="status-pill st-ontime">On Time</span></td>
+            </tr>
+            <tr>
+              <td><strong>MV-FF 915</strong></td>
+              <td>Kuakata (Khepupara)</td>
+              <td>09:15 PM</td>
+              <td>Pontoon 6</td>
+              <td><span class="status-pill st-ontime">Scheduled</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Decks & Amenities -->
+    <section id="decks" class="panel">
+      <div class="sec-head">
+        <h2>Onboard Decks &amp; Facilities</h2>
+      </div>
+      <div class="decks-grid">
+        <article class="voyage-card">
+          <div>
+            <div class="voyage-top"><span>DECK 1 &amp; 2</span><span>OPEN RIVER BREEZE</span></div>
+            <h3 style="margin:0.4rem 0;font-size:1.1rem;">Panoramic River Deck</h3>
+            <p class="meta">Spacious reclining deck chairs with river views, fresh Malai Cha canteen, and breezy walkways.</p>
+          </div>
+        </article>
+        <article class="voyage-card">
+          <div>
+            <div class="voyage-top"><span>DECK 3</span><span>CLIMATE CONTROLLED</span></div>
+            <h3 style="margin:0.4rem 0;font-size:1.1rem;">VIP AC Cabins &amp; Dining</h3>
+            <p class="meta">Private twin-bed AC cabins, family lounges, and an onboard restaurant serving Hilsa &amp; biryani.</p>
+          </div>
+        </article>
+        <article class="voyage-card">
+          <div>
+            <div class="voyage-top"><span>DECK 4</span><span>CAPTAIN'S BRIDGE</span></div>
+            <h3 style="margin:0.4rem 0;font-size:1.1rem;">Royal Master Suites</h3>
+            <p class="meta">Front-balcony luxury suites right below the wheelhouse with private veranda seating.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Saved Tickets -->
+    <section id="saved-trips" class="panel">
+      <div class="sec-head">
+        <h2>My Saved Launch Tickets</h2>
+        <button id="clear-saved" class="btn btn-ghost" style="padding:0.45rem 0.85rem;font-size:0.8rem;" type="button">Clear History</button>
+      </div>
+      <div id="saved-list" class="saved-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    M.V. F&amp;F Luxury River Launch (Demo Portal) &bull; made by Farshid,F&amp;F
+  </footer>
+
+  <!-- Cabin Picker Modal -->
+  <div id="cabin-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cabin-title">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 id="cabin-title" style="margin:0;color:#ffffff;">Choose Cabin / Seat</h3>
+        <button id="close-cabin" class="btn btn-ghost" style="padding:0.35rem 0.7rem;font-size:0.8rem;" type="button">Close</button>
+      </div>
+      <div class="cabin-legend">
+        <span>&#9632; Teal = Open</span>
+        <span style="color:#facc15;">&#9632; Gold = Selected</span>
+        <span style="color:#64748b;">&#9632; Gray = Booked</span>
+      </div>
+      <div id="cabin-grid" class="cabin-grid"></div>
+      <button id="confirm-cabin" class="btn btn-gold" style="width:100%;" type="button">Confirm Cabin &amp; Issue Ticket</button>
+    </div>
+  </div>
+
+  <script>
+    const SAVE_KEY = "mv_ff_tickets_v1";
+
+    const sailings = [
+      { code: "MV-FF 830", depart: "08:30 PM", arrive: "04:30 AM", type: "4-Deck Night Express", pontoon: "Pontoon 4", featured: true },
+      { code: "MV-FF 102", depart: "09:15 AM", arrive: "01:00 PM", type: "Daytime Fast Launch", pontoon: "Pontoon 2", featured: false },
+      { code: "MV-FF 410", depart: "04:00 PM", arrive: "10:15 PM", type: "Evening River Liner", pontoon: "Pontoon 5", featured: false },
+      { code: "MV-FF 915", depart: "09:15 PM", arrive: "06:00 AM", type: "Southern Star Express", pontoon: "Pontoon 6", featured: false }
+    ];
+
+    const baseFares = {
+      "Deck Chair": 450,
+      "First Class Sofa": 950,
+      "VIP AC Cabin": 2400,
+      "Royal Master Suite": 4800
+    };
+
+    const routeMult = {
+      "Sadarghat (Dhaka)": 1,
+      "Chandpur": 0.7,
+      "Barishal": 1,
+      "Bhola": 1.15,
+      "Kuakata": 1.45
+    };
+
+    let pendingSailing = null;
+    let selectedUnit = "V-102";
+
+    function updateClock() {
+      try {
+        const now = new Date().toLocaleTimeString("en-US", {
+          timeZone: "Asia/Dhaka",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+        document.getElementById("dhaka-clock").textContent = `Dhaka (UTC+6): ${now}`;
+      } catch (e) {}
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    function loadTickets() {
+      try {
+        return JSON.parse(localStorage.getItem(SAVE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveTicketRecord(rec) {
+      try {
+        const list = loadTickets();
+        list.unshift(rec);
+        localStorage.setItem(SAVE_KEY, JSON.stringify(list.slice(0, 8)));
+      } catch (e) {}
+      renderSavedTickets();
+    }
+
+    function renderSavedTickets() {
+      const box = document.getElementById("saved-list");
+      const list = loadTickets();
+      if (!list.length) {
+        box.innerHTML = '<div class="saved-row"><span style="color:#94a3b8;">No saved tickets yet — select a sailing above to book your cabin!</span></div>';
+        return;
+      }
+      box.innerHTML = "";
+      list.forEach((t) => {
+        const row = document.createElement("div");
+        row.className = "saved-row";
+        row.innerHTML = `
+          <span><strong>${t.code}</strong> (${t.route}) &bull; ${t.pax} &bull; Unit <strong>${t.unit}</strong></span>
+          <span style="color:#facc15;font-weight:800;">${t.date} &bull; ${t.depart}</span>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function openCabinPicker(sailingObj) {
+      pendingSailing = sailingObj;
+      const units = ["R-01 (Suite)", "R-02 (Suite)", "V-101 (VIP)", "V-102 (VIP)", "V-103 (VIP)", "V-104 (VIP)", "S-11 (Sofa)", "S-12 (Sofa)", "D-08 (Deck)", "D-09 (Deck)", "D-14 (Deck)", "D-15 (Deck)"];
+      const booked = new Set(["R-01 (Suite)", "V-103 (VIP)", "S-12 (Sofa)", "D-09 (Deck)"]);
+      selectedUnit = "V-102 (VIP)";
+
+      const grid = document.getElementById("cabin-grid");
+      grid.innerHTML = "";
+      units.forEach((u) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = u;
+        if (booked.has(u)) {
+          btn.className = "cabin-btn taken";
+          btn.disabled = true;
+        } else {
+          btn.className = u === selectedUnit ? "cabin-btn selected" : "cabin-btn";
+          btn.onclick = () => {
+            selectedUnit = u;
+            grid.querySelectorAll(".cabin-btn").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+          };
+        }
+        grid.appendChild(btn);
+      });
+      document.getElementById("cabin-modal").classList.add("open");
+    }
+
+    document.getElementById("close-cabin").onclick = () => {
+      document.getElementById("cabin-modal").classList.remove("open");
+    };
+
+    document.getElementById("confirm-cabin").onclick = () => {
+      if (!pendingSailing) return;
+      document.getElementById("cabin-modal").classList.remove("open");
+      const s = pendingSailing;
+      document.getElementById("bp-pax").textContent = s.pax;
+      document.getElementById("bp-trip").textContent = `M.V. F&F (${s.code})`;
+      document.getElementById("bp-route").textContent = s.route;
+      document.getElementById("bp-cabin").textContent = `${s.cabin} (${s.count}x)`;
+      document.getElementById("bp-terminal").textContent = s.from;
+      document.getElementById("bp-pontoon").textContent = s.pontoon;
+      document.getElementById("bp-seat").textContent = selectedUnit;
+      document.getElementById("bp-time").textContent = `${s.date} • ${s.depart}`;
+
+      const bp = document.getElementById("boarding-pass");
+      bp.classList.add("show");
+      bp.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      saveTicketRecord({
+        code: s.code,
+        route: s.route,
+        pax: s.pax,
+        unit: selectedUnit,
+        date: s.date,
+        depart: s.depart
+      });
+    };
+
+    document.getElementById("print-btn").onclick = () => window.print();
+    document.getElementById("clear-saved").onclick = () => {
+      try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+      renderSavedTickets();
+    };
+
+    function renderSailings() {
+      const from = document.getElementById("from").value;
+      const to = document.getElementById("to").value;
+      const cabin = document.getElementById("cabin").value;
+      const count = Number(document.getElementById("pax-count").value) || 1;
+      const pax = document.getElementById("pax-name").value.trim() || "Captain Farshid";
+      const date = document.getElementById("date").value || "2026-12-23";
+
+      const results = document.getElementById("results");
+      results.innerHTML = "";
+
+      if (from === to) {
+        results.innerHTML = '<div class="voyage-card"><p class="meta">Select two different river terminals to view sailings.</p></div>';
+        return;
+      }
+
+      const mult = Math.max(routeMult[from] || 1, routeMult[to] || 1);
+      const totalFare = Math.round((baseFares[cabin] || 450) * mult * count);
+
+      sailings.forEach((s) => {
+        const card = document.createElement("article");
+        card.className = s.featured ? "voyage-card featured" : "voyage-card";
+        card.innerHTML = `
+          <div>
+            <div class="voyage-top">
+              <span>${s.code} &bull; ${s.type}</span>
+              ${s.featured ? '<span class="pill-gold">Night Express 8:30 PM</span>' : `<span>${s.pontoon}</span>`}
+            </div>
+            <div class="route-row">
+              <span class="terminal-name">${from}</span>
+              <span class="river-line">${s.depart} &rarr; ${s.arrive}</span>
+              <span class="terminal-name">${to}</span>
+            </div>
+            <div class="meta">${date} &bull; ${s.pontoon} &bull; ${cabin} (${count} pax)</div>
+          </div>
+          <div class="price-row">
+            <span class="fare">&#2547; ${totalFare.toLocaleString()}</span>
+            <button class="btn btn-teal" type="button">Pick Cabin &amp; Ticket</button>
+          </div>
+        `;
+        card.querySelector("button").onclick = () => openCabinPicker({
+          code: s.code,
+          from,
+          route: `${from} → ${to}`,
+          pax,
+          cabin,
+          count,
+          pontoon: s.pontoon,
+          date,
+          depart: s.depart
+        });
+        results.appendChild(card);
+      });
+    }
+
+    document.getElementById("search-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      renderSailings();
+    });
+
+    renderSailings();
+    renderSavedTickets();
+  </script>
+</body>
+</html>
